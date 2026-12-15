@@ -1,0 +1,13 @@
+# Flutter / Dart tooling
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+.metadata
+
+# IDE and OS metadata
+.idea/
+*.iml
+.vscode/
+.DS_Store
