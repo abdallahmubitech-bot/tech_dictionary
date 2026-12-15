@@ -1,0 +1,73 @@
+name: netjargon
+description: "NetJargon: an offline-first dictionary and micro-learning app that explains networking and internet jargon in plain English."
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  # Flutter 3.50 ships Dart 3.13 and the material_ui / cupertino_ui
+  # design-system packages that replace package:flutter/material.dart.
+  sdk: ^3.13.0
+  flutter: ">=3.50.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # State management
+  flutter_riverpod: ^3.5.0
+
+  # Functional error handling (Either<Failure, T>) at the use case layer
+  fpdart: ^1.1.1
+
+  # Navigation shell with per-tab state preservation
+  go_router: ^18.2.1
+
+  # Typography (bundled offline via assets/fonts)
+  google_fonts: ^9.0.0
+
+  # Offline persistence for custom terms, bookmarks and mastery
+  hive_ce: ^2.25.0
+
+  # Material 3 design system for Flutter 3.50+
+  material_ui: ^1.14.0
+
+  # Platform application support directory for the Hive database
+  path_provider: ^2.1.6
+
+  # Stable identifiers for custom terms
+  uuid: ^4.6.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/data/
+
+  fonts:
+    - family: PlusJakartaSans
+      fonts:
+        - asset: assets/fonts/PlusJakartaSans-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/PlusJakartaSans-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/PlusJakartaSans-ExtraBold.ttf
+          weight: 800
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Inter-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Inter-SemiBold.ttf
+          weight: 600
+    - family: JetBrainsMono
+      fonts:
+        - asset: assets/fonts/JetBrainsMono-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/JetBrainsMono-Bold.ttf
+          weight: 700

@@ -1,0 +1,185 @@
+{
+  "version": 1,
+  "terms": [
+    {
+      "id": "term-ip-address",
+      "term": "IP Address",
+      "category": "Addressing",
+      "simpleExplanation": "An IP address is the postal address of a device on a network. Just as a delivery rider needs a street address to find your house, computers need an IP address to deliver data to your phone, laptop, or smart speaker.",
+      "everydayExample": "When you book a ride through an app, the driver finds your exact street number. Your laptop works the same way: the Wi-Fi router hands it a local address such as 192.168.1.24 so replies to your searches and messages come back to you and not to your neighbour's tablet.",
+      "technicalDefinition": "An Internet Protocol (IP) address is a numerical identifier assigned to each interface on a network and used by the IP layer to route packets between hosts. IPv4 addresses are 32 bits long and written as four dotted decimal octets (for example 203.0.113.10); IPv6 addresses are 128 bits long and written as hexadecimal groups separated by colons. Private ranges such as 192.168.0.0/16 and 10.0.0.0/8 are used inside local networks and are translated to a public address by NAT before traffic reaches the internet.",
+      "related": ["term-dns", "term-router", "term-nat", "term-port"]
+    },
+    {
+      "id": "term-port",
+      "term": "Port",
+      "category": "Addressing",
+      "simpleExplanation": "A port is a numbered door on a device that separates one kind of network traffic from another. One IP address can hold many conversations at once; the port number tells the computer which program should receive each arriving message.",
+      "everydayExample": "Opening a website in your browser uses port 443 behind the scenes, while a video game lobby might connect on port 27015. It works like an office building: the street address gets the mail to the building (the IP address), and the room number on the envelope (the port) makes sure the right team opens it.",
+      "technicalDefinition": "A port is a 16-bit logical identifier (0 to 65535) used by transport protocols such as TCP and UDP to multiplex multiple communication flows over a single IP address. Well-known ports 0 to 1023 are assigned to standard services (HTTP 80, HTTPS 443, SSH 22), registered ports 1024 to 49151 to common applications, and ephemeral ports 49152 to 65535 to temporary client-side sockets. A socket is the pairing of an IP address and a port number.",
+      "related": ["term-ip-address", "term-https", "term-protocol", "term-firewall"]
+    },
+    {
+      "id": "term-nat",
+      "term": "NAT",
+      "category": "Addressing",
+      "simpleExplanation": "NAT (Network Address Translation) lets many devices share one public IP address. Your router rewrites outgoing requests with its own address and remembers which device each reply belongs to.",
+      "everydayExample": "At home, your laptop, phone, and TV all reach the internet through a single connection. Your broadband provider gives you one public IP address, and the router keeps a small table that matches each reply to the correct device before handing it back over the home network.",
+      "technicalDefinition": "Network Address Translation is a technique performed by routers, commonly as NAT44, that rewrites source or destination IP addresses and ports in packet headers as traffic crosses between networks. A typical home router performs masquerading: outbound packets from private hosts are translated to the router's public address with a unique source port, and return traffic is mapped back using a stateful translation table. Because unsolicited inbound connections have no matching entry, NAT also acts as a useful barrier against direct inbound access.",
+      "related": ["term-ip-address", "term-router", "term-firewall", "term-port"]
+    },
+    {
+      "id": "term-dns",
+      "term": "DNS",
+      "category": "Web & Names",
+      "simpleExplanation": "DNS is the internet's phone book. People remember names like example.com, and DNS translates those names into the numeric IP addresses computers use to connect.",
+      "everydayExample": "You type 'mybank.com' in your browser and press Enter. Before any page loads, your device asks a DNS resolver, 'What is the address for this name?' and gets back something like 203.0.113.45, which is the address it actually connects to.",
+      "technicalDefinition": "The Domain Name System is a hierarchical, distributed database that maps human-readable domain names to records such as IPv4 addresses (A records), IPv6 addresses (AAAA records), mail servers (MX records), and aliases (CNAME records). Queries travel from a stub resolver on the device to a recursive resolver, which walks the hierarchy from the root zone through the top-level domain to the authoritative name servers and caches answers according to each record's time to live. DNS primarily uses UDP port 53, with larger or security-sensitive exchanges using TCP or encrypted transports such as DNS-over-TLS and DNS-over-HTTPS.",
+      "related": ["term-domain-name", "term-url", "term-ip-address", "term-server"]
+    },
+    {
+      "id": "term-domain-name",
+      "term": "Domain Name",
+      "category": "Web & Names",
+      "simpleExplanation": "A domain name is the memorable label that identifies a website or online service, like example.com. It exists so that people do not have to memorise strings of numbers.",
+      "everydayExample": "Instead of typing 142.250.190.46 to reach a search engine, you type its name. When a small bakery buys freshbreadbakery.com, that name is registered for a yearly fee and can be pointed at whatever hosting service they choose, even if they later change providers.",
+      "technicalDefinition": "A domain name is a human-readable identifier in the DNS namespace, consisting of labels separated by dots and read from right to left, from the top-level domain (for example .com or .ng) to the specific host label. Names are delegated through registrars and governed by ICANN policies, and the DNS translates them into IP addresses. Each label is limited to 63 characters, comparison is case-insensitive, and the full name may not exceed 253 characters.",
+      "related": ["term-dns", "term-url", "term-https", "term-isp"]
+    },
+    {
+      "id": "term-url",
+      "term": "URL",
+      "category": "Web & Names",
+      "simpleExplanation": "A URL is the full address of a specific resource on the internet. It tells your browser which protocol to use, which server to contact, and which page or file to ask for.",
+      "everydayExample": "Look at the bar at the top of your browser: https://example.com/library/books?id=42. The 'https://' part is the protocol, 'example.com' is the server, '/library/books' is the path on that server, and '?id=42' passes extra information about which book you want.",
+      "technicalDefinition": "A Uniform Resource Locator is a URI that identifies a resource and how to reach it. Its general syntax is scheme:[//authority]path[?query][#fragment], where the authority contains optional user information, the host (a domain name or IP address), and an optional port; the path identifies the resource on the host; the query carries parameters; and the fragment identifies a secondary resource within the retrieved document that only the client processes. Schemes such as https imply default ports (443) when none is supplied.",
+      "related": ["term-domain-name", "term-https", "term-dns", "term-port"]
+    },
+    {
+      "id": "term-https",
+      "term": "HTTPS",
+      "category": "Web & Names",
+      "simpleExplanation": "HTTPS is the secure version of the protocol browsers and websites use to talk to each other. It encrypts what you send and proves you are connected to the real site, not an impostor.",
+      "everydayExample": "When you see the padlock next to the address bar while shopping or logging into email, that connection is using HTTPS. Someone on the same cafe Wi-Fi can see that you visited a site, but they cannot read your password or card number, because the traffic is scrambled in transit.",
+      "technicalDefinition": "HTTPS is HTTP transported over TLS (Transport Layer Security), defined in RFC 9110 and RFC 2818. The client and server first perform a TLS handshake that negotiates cipher suites, authenticates the server with an X.509 certificate signed by a trusted certificate authority, and derives symmetric session keys; all HTTP requests and responses then travel encrypted over TCP port 443. HTTP/3 delivers the same semantics over QUIC using UDP and integrates the transport and TLS handshakes. HTTPS provides confidentiality and integrity in transit and protects against man-in-the-middle attacks.",
+      "related": ["term-encryption", "term-url", "term-port", "term-protocol"]
+    },
+    {
+      "id": "term-cookie",
+      "term": "Cookie",
+      "category": "Web & Names",
+      "simpleExplanation": "A cookie is a small piece of data that a website asks your browser to store and send back on later visits. It is how a site remembers you between page loads.",
+      "everydayExample": "You log into your email and tick 'remember me'. The service saves a cookie in your browser; on your next visit the browser sends it along and the site recognises your session, so you do not have to sign in again. The banner asking you to 'accept cookies' is the site telling you about this storage.",
+      "technicalDefinition": "An HTTP cookie is a name-value pair set by a server through the Set-Cookie response header and returned by the browser on subsequent matching requests in the Cookie request header. Attributes control its scope and lifetime: Domain and Path restrict where it is sent, Secure limits it to HTTPS, HttpOnly hides it from JavaScript, SameSite (Strict, Lax, or None) mitigates cross-site request forgery, and Expires or Max-Age turns a session cookie into a persistent one. Cookies are used for session management, personalisation, and tracking, and are regulated as personal data in many jurisdictions.",
+      "related": ["term-https", "term-url", "term-server", "term-encryption"]
+    },
+    {
+      "id": "term-router",
+      "term": "Router",
+      "category": "Connectivity",
+      "simpleExplanation": "A router is the traffic controller that connects your network to the internet and directs data to the right device. Every message leaving or entering your home passes through it.",
+      "everydayExample": "When you stream a video on your phone while someone else is on a video call, the router makes sure each chunk of data reaches the right screen. It also hands out local IP addresses to new devices and, through NAT, lets all of them share the single connection coming into your home.",
+      "technicalDefinition": "A router is a network device that forwards packets between different IP networks by consulting a routing table and choosing the next hop toward each destination. Home routers combine several functions: a WAN interface to the ISP, a switch with Ethernet ports, a wireless access point, a DHCP server for local addressing, NAT for sharing one public address, and a basic firewall. Routers exchange reachability information with each other using routing protocols such as OSPF and BGP.",
+      "related": ["term-modem", "term-nat", "term-wi-fi", "term-ip-address", "term-packet"]
+    },
+    {
+      "id": "term-modem",
+      "term": "Modem",
+      "category": "Connectivity",
+      "simpleExplanation": "A modem converts the signals that travel over your provider's line into data your router and devices can use. It is the bridge between your home and your internet provider.",
+      "everydayExample": "Your fibre, cable, or phone line carries signals that a computer cannot read directly. The modem turns them into standard network data, and the router then shares that connection with your laptop, TV, and phone. If the 'internet' light on the box is off, no device in the house can get online.",
+      "technicalDefinition": "A modem (modulator-demodulator) is the device that converts digital data into the analogue or optical signals used on an ISP's physical medium and back again. Depending on the access technology it may be a DSL modem on phone lines, a DOCSIS cable modem, an optical network terminal for fibre, or a cellular or satellite terminal. In many consumer packages the modem and router are combined into a single gateway device.",
+      "related": ["term-router", "term-isp", "term-protocol", "term-bandwidth"]
+    },
+    {
+      "id": "term-wi-fi",
+      "term": "Wi-Fi",
+      "category": "Connectivity",
+      "simpleExplanation": "Wi-Fi is the technology that connects devices to a network using radio waves instead of cables. It is the wireless link between your phone and the router.",
+      "everydayExample": "When you join a network from the list on your phone and enter a password, you are connecting to the router's wireless access point. Walls and distance weaken the radio signal, which is why a laptop works perfectly next to the router and struggles in a far bedroom.",
+      "technicalDefinition": "Wi-Fi is a family of wireless local area network technologies defined by the IEEE 802.11 standards and certified by the Wi-Fi Alliance. Devices communicate with an access point in the 2.4 GHz, 5 GHz, and 6 GHz bands, and standards such as 802.11n, 802.11ac (Wi-Fi 5), 802.11ax (Wi-Fi 6), and 802.11be (Wi-Fi 7) raise throughput using techniques such as OFDMA and multi-user MIMO. Modern networks secure the radio link with WPA2 or WPA3, while CSMA/CA coordinates shared airtime between devices.",
+      "related": ["term-router", "term-bandwidth", "term-latency", "term-encryption"]
+    },
+    {
+      "id": "term-bandwidth",
+      "term": "Bandwidth",
+      "category": "Connectivity",
+      "simpleExplanation": "Bandwidth is how much data can move through a connection each second. Think of it as the width of a pipe: a wider pipe lets more water flow at the same time.",
+      "everydayExample": "A video call needs only a small, steady stream of data, while streaming a 4K film needs a wide one. When three people in the house stream or download large games at once, each connection gets a smaller share, which is why your call may start to blur.",
+      "technicalDefinition": "Bandwidth is the maximum rate at which data can be transferred over a network link, usually measured in bits per second and its multiples (Mbps, Gbps). In networking it refers to channel capacity or throughput rather than the frequency span of an analogue signal; on access links the usable throughput of TCP traffic typically stays below the advertised line rate because of protocol overhead, latency, and shared contention. Bandwidth and latency are independent properties: a connection can be wide but slow to respond, or narrow but very responsive.",
+      "related": ["term-latency", "term-modem", "term-wi-fi", "term-isp", "term-packet"]
+    },
+    {
+      "id": "term-latency",
+      "term": "Latency",
+      "category": "Connectivity",
+      "simpleExplanation": "Latency is the time it takes for data to travel from your device to a server and back. It is the delay you feel between an action and its response.",
+      "everydayExample": "In an online game, high latency makes other players appear to jump or makes your shots register late; in a video call it shows up as awkward overlap when both people speak at once. Choosing a server closer to you lowers latency because the round trip covers less distance.",
+      "technicalDefinition": "Latency, or delay, is the time required for a packet to travel from source to destination, usually reported as round-trip time (RTT) in milliseconds using ICMP echo requests or TCP handshakes. Path latency is the sum of transmission, propagation, queuing, and processing delays; distance to the server and the speed of light in fibre (about 200,000 km/s) set a hard lower bound, while congestion adds variable delay and jitter. High latency limits throughput for protocols that wait for acknowledgements, which is why TCP uses window scaling.",
+      "related": ["term-bandwidth", "term-packet", "term-router", "term-wi-fi"]
+    },
+    {
+      "id": "term-packet",
+      "term": "Packet",
+      "category": "Connectivity",
+      "simpleExplanation": "A packet is a small, self-contained chunk of data that networks send from one device to another. Large files are split into many packets that travel independently and are reassembled at the destination.",
+      "everydayExample": "Sending a photo over Wi-Fi is not one giant delivery; the photo is cut into thousands of packets, each with the sender and receiver addresses written on it like a parcel label. If one packet is lost, only that small piece has to be sent again instead of the whole photo.",
+      "technicalDefinition": "A packet is the unit of data handled by packet-switched networks. Each packet carries a header with control information (source and destination IP addresses, protocol, and for TCP or UDP the source and destination ports plus sequence numbers), a payload with the user data, and often a trailer holding error-detection information such as a CRC. Routers forward packets individually toward their destination; protocols such as TCP detect loss and reordering and retransmit segments so applications see a reliable byte stream, while UDP offers unacknowledged datagrams.",
+      "related": ["term-protocol", "term-router", "term-ip-address", "term-latency", "term-port"]
+    },
+    {
+      "id": "term-protocol",
+      "term": "Protocol",
+      "category": "Connectivity",
+      "simpleExplanation": "A protocol is an agreed set of rules that lets two devices understand each other. Different protocols handle different jobs, such as finding a device, delivering data reliably, or showing a web page.",
+      "everydayExample": "When you open a website, your browser and the server quietly agree on a series of rules: DNS finds the address, TCP sets up a reliable connection, TLS secures it, HTTP asks for the page, and HTML describes what to show. Each of those is a protocol, like a different language spoken at a different stage of the same journey.",
+      "technicalDefinition": "A network protocol is a formal specification of the message formats, timing, and rules that communicating systems follow, usually layered so that each layer serves the one above it. The internet suite (TCP/IP) includes IP for addressing and routing, TCP and UDP for transport, and application protocols such as HTTP, DNS, SMTP, and TLS. Protocols are published as open standards (RFCs from the IETF, plus IEEE and W3C specifications) so that software from different vendors can interoperate.",
+      "related": ["term-packet", "term-https", "term-port", "term-firewall", "term-dns"]
+    },
+    {
+      "id": "term-firewall",
+      "term": "Firewall",
+      "category": "Security",
+      "simpleExplanation": "A firewall is a checkpoint that decides which network traffic is allowed in or out. It compares every connection against a set of rules and blocks anything that does not match.",
+      "everydayExample": "If a stranger on the internet tries to connect to your laptop, your router's firewall drops the request because nobody inside asked for it. Your phone and computer also have their own firewall that limits which apps can accept incoming connections on public Wi-Fi.",
+      "technicalDefinition": "A firewall is a security device or software layer that filters network traffic against a policy of rules based on addresses, ports, protocols, and connection state. Stateless packet filters inspect each packet in isolation, stateful firewalls track connections so replies to permitted outbound traffic are allowed back through, and next-generation firewalls add application awareness and intrusion prevention. Host-based firewalls protect individual machines, while network firewalls sit at the boundary between security zones.",
+      "related": ["term-nat", "term-port", "term-router", "term-vpn", "term-encryption"]
+    },
+    {
+      "id": "term-vpn",
+      "term": "VPN",
+      "category": "Security",
+      "simpleExplanation": "A VPN creates a private, encrypted tunnel between your device and a server, hiding your traffic from the network in between. It also changes where your internet traffic appears to come from.",
+      "everydayExample": "On hotel or airport Wi-Fi, switching on a VPN means the Wi-Fi operator can no longer see which sites you visit or tamper with your pages, because everything travels encrypted to the VPN server first. Many companies use the same idea so remote employees can reach internal systems as if they were in the office.",
+      "technicalDefinition": "A Virtual Private Network extends a private network across a public one using tunnelling protocols and encryption such as WireGuard, OpenVPN, or IPsec. Client traffic is encapsulated in encrypted packets sent to a VPN gateway, which decrypts it and forwards it to its destination, so the local network only sees traffic between the client and the gateway. VPNs provide confidentiality and integrity over untrusted networks and are used for remote access, site-to-site links, and privacy; they do not make a user anonymous, and the VPN provider becomes a party that can observe metadata.",
+      "related": ["term-encryption", "term-firewall", "term-https", "term-isp"]
+    },
+    {
+      "id": "term-encryption",
+      "term": "Encryption",
+      "category": "Security",
+      "simpleExplanation": "Encryption scrambles data so that only someone with the right key can read it. If someone intercepts the scrambled version, all they see is meaningless noise.",
+      "everydayExample": "Every time a padlock appears in your browser, the messages between you and the website are encrypted with a key that only your browser and the server share. The same idea protects your phone's storage, your messaging apps, and your card details when you pay online.",
+      "technicalDefinition": "Encryption is the process of transforming plaintext into ciphertext with an algorithm and a key, so that confidentiality is preserved unless the key is known. Symmetric ciphers such as AES use the same key for encryption and decryption and are fast enough for bulk data, while asymmetric algorithms such as RSA and elliptic-curve cryptography use key pairs so that data encrypted with a public key can only be decrypted with the matching private key. In practice, protocols such as TLS combine both: asymmetric cryptography authenticates the server and negotiates a shared symmetric session key that then encrypts the connection.",
+      "related": ["term-https", "term-vpn", "term-protocol", "term-cookie"]
+    },
+    {
+      "id": "term-server",
+      "term": "Server",
+      "category": "Infrastructure",
+      "simpleExplanation": "A server is a computer whose job is to provide something to other computers, called clients. When you open a website, your browser asks a server for the page and the server sends it back.",
+      "everydayExample": "Your email is stored on mail servers, the pages you browse are delivered by web servers, and the game you play online keeps scores on a game server. All of them are simply computers running software that waits for requests and answers them, usually in a data centre that stays powered and connected around the clock.",
+      "technicalDefinition": "A server is a host that provides services or resources to client programs over a network, following the request-response model. Common roles include web servers such as nginx, Apache, and Caddy listening on ports 80 and 443, application servers running business logic, database servers, and DNS and mail servers. Servers are often virtual machines or containers on shared physical hardware in data centres, are reached through DNS records, and are protected by firewalls; availability is usually improved by replication and load balancing across several instances.",
+      "related": ["term-dns", "term-https", "term-port", "term-protocol", "term-domain-name"]
+    },
+    {
+      "id": "term-isp",
+      "term": "ISP",
+      "category": "Infrastructure",
+      "simpleExplanation": "An ISP (Internet Service Provider) is the company that sells you access to the internet. It connects your home or phone to the wider network that links the whole world.",
+      "everydayExample": "The monthly bill from the company that installed your fibre line, your mobile data plan, and the Wi-Fi provider at a cafe are all ISPs. When you run a speed test and get 50 Mbps, that number is mostly the capacity of the connection the ISP sold you.",
+      "technicalDefinition": "An Internet Service Provider is an organisation that operates the access and transit network connecting subscribers to the global internet. Access technologies include fibre (FTTH), cable (DOCSIS), DSL, mobile cellular (4G LTE and 5G), fixed wireless, and satellite; the ISP assigns public IP addresses, resolves DNS for customers, and typically announces its address space to the internet through BGP peering with other networks. ISPs are commonly classified as tier 1, tier 2, or tier 3 according to whether they purchase transit, and they are subject to national regulation.",
+      "related": ["term-modem", "term-bandwidth", "term-dns", "term-ip-address"]
+    }
+  ]
+}
